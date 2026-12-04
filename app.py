@@ -253,13 +253,59 @@ if 'user_passwords' not in st.session_state:
 # Load data
 @st.cache_data
 def load_data():
-    df = pd.read_csv('grades.csv', dtype=str)
-    df['ID Number'] = df['ID Number'].fillna('').str.strip()
-    df['First Name'] = df['First Name'].fillna('').str.strip()
-    df['Father Name'] = df['Father Name'].fillna('').str.strip()
-    df['Total Marks'] = pd.to_numeric(df['Total Marks'], errors='coerce')
-    df['Grade'] = df['Grade'].fillna('N/A')
-    return df
+    try:
+        df = pd.read_csv(
+            'grades.csv',
+            dtype=str,
+            encoding='utf-8-sig',
+            skipinitialspace=True
+        )
+
+        # Clean column names
+        df.columns = df.columns.str.strip()
+
+        # Clean text columns
+        text_columns = [
+            'First Name',
+            'Father Name',
+            'ID Number',
+            'Grade',
+            'Password'
+        ]
+
+        for col in text_columns:
+            if col not in df.columns:
+                st.error(f"Missing column in grades.csv: {col}")
+                st.stop()
+
+            df[col] = df[col].fillna('').astype(str).str.strip()
+
+        # Convert marks to numbers.
+        # Values such as "incomplete" become NaN.
+        df['Total Marks'] = pd.to_numeric(
+            df['Total Marks'],
+            errors='coerce'
+        )
+
+        # Replace missing grades
+        df['Grade'] = df['Grade'].replace('', 'N/A')
+
+        # Remove rows without valid student ID
+        df = df[
+            (df['ID Number'] != '') &
+            (df['ID Number'] != '_')
+        ]
+
+        return df
+
+    except FileNotFoundError:
+        st.error("grades.csv file not found!")
+        st.stop()
+
+    except Exception as e:
+        st.error(f"Unable to load student data: {e}")
+        st.stop()
+
 
 df = load_data()
 
