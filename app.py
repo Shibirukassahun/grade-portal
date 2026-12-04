@@ -356,7 +356,8 @@ if st.session_state.page == 'login':
     # ========== LOGIN PAGE ==========
     st.markdown("""
     <div class="header">
-        <h1>🎓 Student Grade Portal</h1>
+        <h1>🎓Student Grade Portal</h1>
+        <h1>🎓By Gabisa K.</h1>
         <p>Secure access to your academic results</p>
     </div>
     """, unsafe_allow_html=True)
