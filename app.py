@@ -358,7 +358,7 @@ if st.session_state.page == 'login':
     <div class="header">
         <h1>🎓Student Grade Portal</h1>
         <h1>🎓By Gabisa K.</h1>
-        <p>Secure access to your academic results</p>
+        <p>Secure access to your academic results <br> Save your Time</p>
     </div>
     """, unsafe_allow_html=True)
     
